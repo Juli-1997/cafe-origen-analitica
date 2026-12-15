@@ -258,6 +258,51 @@ function ventasDelDia(ventas, fecha) {
   return ventas.filter(venta => venta.fecha === fecha);
 }
 
+
+/**
+ * Busca los clientes que realizaron más de una compra.
+ * @param {Array} ventas - Arreglo de ventas.
+ * @returns {Array} Clientes recurrentes sin repetir.
+ */
+function clientesRecurrentes(ventas) {
+  const recurrentes = [];
+
+  for (let i = 0; i < ventas.length; i++) {
+    for (let j = i + 1; j < ventas.length; j++) {
+      if (
+        ventas[i].cliente === ventas[j].cliente &&
+        !recurrentes.includes(ventas[i].cliente)
+      ) {
+        recurrentes.push(ventas[i].cliente);
+      }
+    }
+  }
+
+  return recurrentes;
+}
+
+/**
+ * Busca clientes que realizaron más de una compra.
+ * Versión optimizada utilizando Set.
+ * @param {Array} ventas - Arreglo de ventas.
+ * @returns {Array} Clientes recurrentes sin repetir.
+ */
+function clientesRecurrentesOptimizado(ventas) {
+  const vistos = new Set();
+  const recurrentes = new Set();
+
+  for (const venta of ventas) {
+    if (vistos.has(venta.cliente)) {
+      recurrentes.add(venta.cliente);
+    } else {
+      vistos.add(venta.cliente);
+    }
+  }
+
+  return [...recurrentes];
+}
+
+
 //Funciones
 
 module.exports = {
@@ -273,7 +318,9 @@ module.exports = {
   totalPorCiudad,
   unidadesPorProducto,
   topProductosPorValor,
-  ventasDelDia
+  ventasDelDia,
+  clientesRecurrentes,
+  clientesRecurrentesOptimizado
 };
 
 
