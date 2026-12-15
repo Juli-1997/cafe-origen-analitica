@@ -158,3 +158,4 @@ Por lo tanto, se recomienda priorizar las funciones cuadráticas y reducir la cr
 ## 8. Revisión del documento
 
 El objetivo es identificar qué funciones requieren más recursos, cómo cambia su rendimiento al aumentar la cantidad de registros y qué optimizaciones se pueden aplicar al código.
+

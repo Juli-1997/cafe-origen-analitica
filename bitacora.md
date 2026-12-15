@@ -417,11 +417,17 @@ Este ejercicio permitió aplicar los conceptos de complejidad temporal y espacia
 
 ### 8. Revisión por un compañero
 
-**Estado:** pendiente de revisión.
+### 9. Revisión técnica del informe v0.2
 
-Se solicitará a un compañero que revise el informe técnico `RENDIMIENTO.md`, especialmente las complejidades y las proyecciones para un millón de ventas.
+**Revisor:** Compañero (revisión técnica del ejercicio).
 
-**Observación recibida:** pendiente.
+**Observación recibida:**
 
-**Respuesta a la observación:** se agregará después de recibir los comentarios del compañero.
+El informe presenta correctamente las mediciones y las complejidades de las funciones. Sin embargo, es importante aclarar que las proyecciones para un millón de ventas son estimaciones matemáticas y no tiempos obtenidos mediante una ejecución real. También se debe tener en cuenta que `topProductosPorValor` depende de la cantidad de productos diferentes que se deben ordenar.
+
+**Respuesta a la observación:**
+
+Se tuvo en cuenta la observación. En el informe se aclaró que las proyecciones son aproximaciones basadas en las mediciones realizadas con 10.000 ventas. También se especificó que `topProductosPorValor` tiene una complejidad O(n + p log p), donde p representa la cantidad de productos diferentes. Para el generador utilizado en este ejercicio, se trabaja con cinco productos, por lo que el costo de ordenamiento se mantiene limitado.
+
+**Resultado de la revisión:**
 
