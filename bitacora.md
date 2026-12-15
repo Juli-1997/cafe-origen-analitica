@@ -133,8 +133,7 @@ Corrección: Se utilizó trim() para quitar espacios y toLowerCase() para unific
 Resultado: Las dos ventas quedaron agrupadas en una sola ciudad: Bogotá, con un total de $30.000.
 
 
-----Semana 1: Día 2----
-
+--SEMANA 2: DÍA 2----
 
 # RETO 5 - GENERACIÓN DE DATOS Y MEDICIÓN DE OPERACIONES
 

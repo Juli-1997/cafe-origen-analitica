@@ -70,7 +70,7 @@ function generarVentas(n) {
       precio: productoElegido.precio
     };
 
-    // Agregar la venta al arregl0.
+    // Agregar la venta al arreglo.
     ventas.push(venta);
   }
 
