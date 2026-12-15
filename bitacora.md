@@ -332,3 +332,96 @@ La versión encadenada y la versión de un solo recorrido obtuvieron el mismo re
 
 Por lo tanto, al desarrollar un motor de analítica no solamente es importante analizar cuánto tarda una función, sino también cuánta memoria necesita para ejecutarse.
 
+--Reto 8-------
+## Reto de rendimiento – Análisis del motor de analítica (v0.2)
+
+### 1. Objetivo
+
+Analizar el rendimiento de las funciones desarrolladas para Café Origen, utilizando ventas generadas aleatoriamente mediante `generador.js`.
+
+Se busca identificar la complejidad temporal y espacial de las funciones, medir su comportamiento con diferentes cantidades de datos y proponer optimizaciones.
+
+### 2. Pruebas realizadas
+
+Se ejecutó el archivo `src/medir.js` para medir las operaciones de algunas funciones con 100, 1.000, 10.000 y 100.000 ventas.
+
+También se realizaron mediciones de tiempo con 10.000 ventas para las 17 funciones del motor de analítica. Cada medición de tiempo corresponde a la mediana de cinco ejecuciones.
+
+### 3. Resultados obtenidos
+
+**Medición de operaciones:**
+
+| Cantidad de ventas | Total vendido | Venta mayor | Total por ciudad | Primera venta |
+|---:|---:|---:|---:|---:|
+| 100 | 200 | 399 | 300 | 1 |
+| 1.000 | 2.000 | 3.999 | 3.000 | 1 |
+| 10.000 | 20.000 | 39.999 | 30.000 | 1 |
+| 100.000 | 200.000 | 399.999 | 300.000 | 1 |
+
+**Medición de tiempo con 10.000 ventas:**
+
+| Función | Tiempo (ms) |
+|---|---:|
+| valorVenta (10.000 llamadas) | 1.5468 |
+| totalVendido | 1.081 |
+| totalUnidades | 0.7469 |
+| ventaMayorValor | 1.5618 |
+| ventasDeCiudad | 2.3453 |
+| promedioPorVenta | 0.222 |
+| totalVendidoM | 0.8922 |
+| unidadesVendidasM | 0.9649 |
+| ventasPorCiudadM | 1.8493 |
+| totalPorCiudad | 2.072 |
+| unidadesPorProducto | 0.8186 |
+| topProductosPorValor | 1.148 |
+| ventasDelDia | 0.572 |
+| clientesRecurrentes | 608.8774 |
+| clientesRecurrentesOptimizado | 2.0003 |
+| totalCiudadCadena | 1.229 |
+| totalCiudadUnaPasada | 0.666 |
+
+### 4. Análisis de resultados
+
+Al revisar los resultados se identificó que `clientesRecurrentes` fue la función que más tiempo tardó, con 608.8774 ms. Esto se debe a sus recorridos anidados y búsquedas repetidas, que producen una complejidad temporal O(n²).
+
+En cambio, `clientesRecurrentesOptimizado`, que utiliza conjuntos `Set`, tardó 2.0003 ms y tiene una complejidad temporal promedio O(n).
+
+También se compararon las funciones `totalCiudadCadena` y `totalCiudadUnaPasada`. La segunda obtuvo un menor tiempo de ejecución porque realiza el cálculo en un solo recorrido y no crea arreglos intermedios.
+
+### 5. Predicciones
+
+A partir de las complejidades identificadas, se realizaron proyecciones para un millón de ventas.
+
+Las funciones lineales podrían aumentar su tiempo aproximadamente 100 veces respecto a la medición de 10.000 ventas. En cambio, la función original `clientesRecurrentes`, al tener complejidad cuadrática, podría aumentar su tiempo aproximadamente 10.000 veces.
+
+Estas proyecciones son estimaciones teóricas y no resultados de una ejecución real con un millón de ventas.
+
+### 6. Optimizaciones propuestas
+
+Se identificaron las siguientes oportunidades de mejora:
+
+- Priorizar la versión optimizada de `clientesRecurrentes`, que utiliza `Set`.
+- Evitar recorridos innecesarios sobre el mismo arreglo.
+- Reducir la creación de arreglos intermedios cuando se pueda realizar el cálculo en una sola pasada.
+- Reutilizar información agrupada por ciudad o producto cuando sea necesario ejecutar varios reportes.
+
+### 7. Conclusiones
+
+Las pruebas permitieron comprobar que la complejidad de los algoritmos influye en el tiempo de ejecución a medida que aumenta la cantidad de datos.
+
+La comparación entre las dos versiones de `clientesRecurrentes` mostró una mejora importante al utilizar conjuntos `Set` en lugar de recorridos anidados.
+
+También se comprobó que realizar operaciones en una sola pasada puede reducir el tiempo y el uso de memoria adicional.
+
+Este ejercicio permitió aplicar los conceptos de complejidad temporal y espacial a funciones desarrolladas en JavaScript y reconocer la importancia de optimizar el código.
+
+### 8. Revisión por un compañero
+
+**Estado:** pendiente de revisión.
+
+Se solicitará a un compañero que revise el informe técnico `RENDIMIENTO.md`, especialmente las complejidades y las proyecciones para un millón de ventas.
+
+**Observación recibida:** pendiente.
+
+**Respuesta a la observación:** se agregará después de recibir los comentarios del compañero.
+
