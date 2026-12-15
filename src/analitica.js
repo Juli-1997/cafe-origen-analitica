@@ -397,6 +397,120 @@ function clientesRecurrentesMap(ventas) {
 }
 
 
+/**
+ * Día 3: buscar combinación de regalo por fuerza bruta.
+ * Prueba todos los pares posibles del catálogo.
+ */
+function comboRegalo(catalogo, valor) {
+  for (let i = 0; i < catalogo.length; i++) {
+    for (let j = i + 1; j < catalogo.length; j++) {
+      const suma = catalogo[i].precio + catalogo[j].precio;
+
+      if (suma === valor) {
+        return [catalogo[i], catalogo[j]];
+      }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Día 3: buscar combinación de regalo utilizando Map.
+ * Recorre el catálogo una sola vez.
+ */
+function comboRegaloOptimizado(catalogo, valor) {
+  const preciosVistos = new Map();
+
+  for (const producto of catalogo) {
+    const complemento = valor - producto.precio;
+
+    if (preciosVistos.has(complemento)) {
+      return [preciosVistos.get(complemento), producto];
+    }
+
+    preciosVistos.set(producto.precio, producto);
+  }
+
+  return null;
+}
+
+/**
+ * Día 3: encontrar el producto estrella de cada ciudad.
+ * En caso de empate, se conserva el primero encontrado.
+ */
+function productoEstrellaPorCiudad(ventas) {
+  const frecuencias = new Map();
+
+  // Primer recorrido: contar los productos por ciudad.
+  for (const venta of ventas) {
+    const ciudad = venta.ciudad;
+    const producto = venta.producto;
+
+    if (!frecuencias.has(ciudad)) {
+      frecuencias.set(ciudad, new Map());
+    }
+
+    const productosCiudad = frecuencias.get(ciudad);
+
+    productosCiudad.set(
+      producto,
+      (productosCiudad.get(producto) || 0) + 1
+    );
+  }
+
+  // Segundo recorrido: encontrar el producto más frecuente.
+  const resultado = new Map();
+
+  for (const [ciudad, productos] of frecuencias) {
+    let productoEstrella = null;
+    let mayorFrecuencia = 0;
+
+    for (const [producto, cantidad] of productos) {
+      if (cantidad > mayorFrecuencia) {
+        mayorFrecuencia = cantidad;
+        productoEstrella = producto;
+      }
+    }
+
+    resultado.set(ciudad, {
+      producto: productoEstrella,
+      cantidad: mayorFrecuencia
+    });
+  }
+
+  return resultado;
+}
+
+/**
+ * Día 3: encontrar el primer cliente que compró una sola vez.
+ * Se utilizan dos recorridos y un Map.
+ */
+function primerClienteUnico(ventas) {
+  const frecuencias = new Map();
+
+  // Primer recorrido: contar las compras de cada cliente.
+  for (const venta of ventas) {
+    const cliente = venta.cliente;
+
+    frecuencias.set(
+      cliente,
+      (frecuencias.get(cliente) || 0) + 1
+    );
+  }
+
+  // Segundo recorrido: encontrar el primer cliente con una compra.
+  for (const venta of ventas) {
+    if (frecuencias.get(venta.cliente) === 1) {
+      return venta.cliente;
+    }
+  }
+
+  return null;
+}
+
+
+
 //Funciones
 
 module.exports = {
@@ -419,7 +533,11 @@ module.exports = {
   totalCiudadUnaPasada,
   clientesRecurrentesSet,
   comprasPorCliente,
-  clientesRecurrentesMap
+  clientesRecurrentesMap,
+  comboRegalo,
+  comboRegaloOptimizado,
+  productoEstrellaPorCiudad,
+  primerClienteUnico
 };
 
 

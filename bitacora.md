@@ -452,13 +452,13 @@ El objetivo de este ejercicio es optimizar la función que identifica los client
 
 Se identificaron los siguientes casos para comprobar el funcionamiento:
 
-| Caso | Entrada | Resultado esperado |
-|---|---|---|
-| Arreglo vacío | `[]` | `[]` |
-| Un solo cliente | C01 | `[]` |
-| Cliente repetido | C01, C02, C01 | C01 |
-| Varios clientes repetidos | C01, C02, C01, C02 | C01, C02 |
-| Ningún cliente repetido | C01, C02, C03 | `[]` |
+| Caso                    | Entrada            | Resultado esperado |
+|-------------------------|--------------------|--------------------|
+| Arreglo vacío           | `[]`               | `[]`               |
+| Un solo cliente         | C01                | `[]`               |
+| Cliente repetido        | C01, C02, C01      | C01                |
+|Varios clientes repetidos| C01, C02, C01, C02 | C01, C02           |
+| Ningún cliente repetido | C01, C02, C03      | `[]`               |
 
 También se realizaron pruebas con los datos originales del Día 1 y con 5.000 ventas generadas aleatoriamente.
 
@@ -511,10 +511,10 @@ Se compararon las tres versiones ordenando sus resultados antes de verificar si 
 
 **Resultados de las pruebas:**
 
-| Conjunto de prueba | Original vs. Set | Original vs. Map |
-|---|---|---|
-| Datos del Día 1 (12 ventas) | Correcto | Correcto |
-| 5.000 ventas generadas | Correcto | Correcto |
+| Conjunto de prueba          | Original vs. Set | Original vs. Map |
+|-----------------------------|------------------|------------------|
+| Datos del Día 1 (12 ventas) | Correcto         | Correcto         |
+| 5.000 ventas generadas      | Correcto         | Correcto         |
 
 Las dos comparaciones devolvieron `true` en ambos conjuntos de prueba.
 
@@ -569,4 +569,95 @@ Finalmente, se identificó que mejorar el tiempo de ejecución implica utilizar 
 
 Por lo tanto, las estructuras Set y Map son alternativas eficientes para resolver el problema de clientes recurrentes.
 
+
+## Complementos y conteo de frecuencias con Map
+
+### 1. Entender el problema
+
+Se desarrollaron tres funciones:
+
+- `comboRegalo(catalogo, valor)`: encontrar dos productos distintos cuyos precios sumen el valor de la tarjeta.
+- `productoEstrellaPorCiudad(ventas)`: encontrar el producto que más veces aparece en las ventas de cada ciudad.
+- `primerClienteUnico(ventas)`: encontrar el primer cliente que aparece una sola vez en todo el historial.
+
+### 2. Solución por fuerza bruta
+
+Se implementó `comboRegalo` utilizando dos ciclos anidados para probar todos los pares posibles.
+
+Complejidad:
+- Tiempo: O(n²).
+- Espacio adicional: O(1).
+
+### 3. Optimización con Map
+
+Se implementó `comboRegaloOptimizado` utilizando un Map para guardar los precios que ya fueron recorridos.
+
+Para cada producto se calcula el complemento:
+
+valor - precio
+
+Si el complemento ya está en el Map, se devuelve la combinación. De lo contrario, se guarda el producto actual.
+
+Complejidad:
+- Tiempo promedio: O(n).
+- Espacio: O(n).
+
+### 4. Traza de la combinación de $87.000
+
+| Producto      | Precio | Complemento | Resultado     |
+|---------------|-------:|------------:|---------------|
+| Nariño 250 g  | 26.000 | 61.000      | No encontrado |
+| Huila 500 g   | 42.000 | 45.000      | No encontrado |
+| Sierra 500 g  | 45.000 | 42.000      | Encontrado    |
+
+La función devuelve Origen Huila 500 g y Origen Sierra 500 g.
+
+### 5. Producto estrella por ciudad
+
+Se utilizó un Map por ciudad y otro Map para contar las apariciones de cada producto.
+
+Resultados con los datos del Día 1:
+
+| Ciudad   | Producto estrella   | Apariciones |
+|----------|---------------------|------------:|
+| Medellín | Origen Huila 500 g  | 2           |
+| Bogotá   | Origen Nariño 250 g | 3           |
+| Cali     | Prensa francesa     | 1           |
+| Pereira  | Origen Huila 500 g  | 1           |
+
+Regla de desempate: si dos productos tienen la misma frecuencia, se conserva el que apareció primero en el historial.
+
+Complejidad:
+- Tiempo promedio: O(n).
+- Espacio: O(n).
+
+### 6. Primer cliente único
+
+Se utilizó un Map para contar las compras de cada cliente.
+
+Se realizaron dos recorridos:
+1. Contar las compras de cada cliente.
+2. Recorrer nuevamente las ventas y devolver el primer cliente cuyo conteo sea igual a uno.
+
+Resultado: C04.
+
+Complejidad:
+- Tiempo promedio: O(n).
+- Espacio: O(u), donde u es la cantidad de clientes diferentes.
+
+### 7. Pruebas realizadas
+
+- Tarjeta de $87.000: combinación encontrada.
+- Tarjeta de $61.000: combinación encontrada.
+- Tarjeta de $50.000: devuelve null.
+- Catálogo vacío: devuelve null.
+- Ventas vacías: devuelve un Map vacío y null.
+- Empate de productos: gana el que aparece primero.
+- Primer cliente único: devuelve C04.
+
+### 8. Conclusión
+
+El uso de Map permite resolver búsquedas de complementos y conteos de frecuencias en tiempo lineal promedio.
+
+La solución optimizada evita comparar todos los pares del catálogo y permite contar productos y clientes mediante claves y valores.
 
