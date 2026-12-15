@@ -1,4 +1,3 @@
-
 const {
   valorVenta,
   totalVendido,

@@ -30,3 +30,15 @@ El programa muestra un reporte en consola con el resumen general, las ventas por
 ## Versión
 
 v0.1 - Integración del motor de analítica con un reporte de negocio por consola.
+
+## Generación y medición de operaciones
+
+Para generar datos y medir el crecimiento de las funciones del motor de analítica, ejecutar:
+
+```bash
+node src/medir.js
+```
+
+El programa genera automáticamente arreglos de 100, 1.000, 10.000 y 100.000 ventas.
+
+Después muestra una tabla con las operaciones realizadas por cada función y permite comparar su complejidad Big O.

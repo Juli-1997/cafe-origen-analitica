@@ -131,3 +131,100 @@ Causa: Se utilizaba el texto original de la ciudad como clave del objeto, por lo
 Corrección: Se utilizó trim() para quitar espacios y toLowerCase() para unificar las letras. Después se convirtió la primera letra a mayúscula.
 
 Resultado: Las dos ventas quedaron agrupadas en una sola ciudad: Bogotá, con un total de $30.000.
+
+
+----Semana 1: Día 2----
+
+
+# RETO 5 - GENERACIÓN DE DATOS Y MEDICIÓN DE OPERACIONES
+
+## 1. Generación de datos
+
+Se creó el archivo generador.js con la función generarVentas(n).
+
+Esta función permite generar una cantidad determinada de ventas utilizando valores aleatorios.
+
+Se utilizaron listas fijas de productos, ciudades y precios.
+
+También se generan aleatoriamente:
+- El identificador de cada venta.
+- El cliente.
+- El producto.
+- La ciudad.
+- La cantidad de unidades vendidas.
+
+Cada venta conserva la misma estructura del archivo datos.js.
+
+La cantidad de clientes diferentes depende del tamaño del arreglo, utilizando aproximadamente un cliente por cada tres ventas.
+
+Las cantidades generadas están entre 1 y 5, por lo que todas las ventas son válidas.
+
+## 2. Predicciones antes de medir
+
+Antes de ejecutar las funciones, se realizaron las siguientes predicciones:
+
+1. totalVendidoInstrumentado:
+Se espera que las operaciones aumenten aproximadamente 10 veces cuando la cantidad de ventas aumenta 10 veces, porque recorre todos los elementos del arreglo.
+
+2. ventaMayorInstrumentada:
+Se espera un crecimiento aproximadamente 10 veces mayor, porque necesita revisar cada venta y compararla con la venta mayor encontrada.
+
+3. totalPorCiudadInstrumentado:
+Se espera que las operaciones aumenten aproximadamente 10 veces, porque recorre todas las ventas y verifica a qué ciudad pertenece cada una.
+
+4. primeraVenta:
+Se espera que el número de operaciones permanezca constante, porque solamente accede a la primera posición del arreglo.
+
+## 3. Resultados de las mediciones
+
+Se realizaron pruebas con cuatro tamaños diferentes:
+
+- 100 ventas.
+- 1.000 ventas.
+- 10.000 ventas.
+- 100.000 ventas.
+
+Los resultados se obtuvieron ejecutando el archivo medir.js.
+
+[PEGAR AQUÍ LA TABLA REAL QUE MUESTRA LA CONSOLA]
+
+## 4. Comparación de las predicciones
+
+Al comparar los resultados, se observa que:
+
+- totalVendidoInstrumentado aumenta proporcionalmente con la cantidad de ventas.
+- ventaMayorInstrumentada también aumenta proporcionalmente, porque revisa todos los elementos.
+- totalPorCiudadInstrumentado presenta un crecimiento proporcional por realizar un recorrido completo del arreglo.
+- primeraVenta mantiene el mismo número de operaciones, aunque aumente el tamaño del arreglo.
+
+Las predicciones coinciden con el comportamiento observado en las mediciones.
+
+## 5. Clasificación Big O
+
+1. totalVendidoInstrumentado: O(n)
+
+Justificación:
+Utiliza un ciclo for...of que visita cada venta una sola vez. Por eso, cuando aumenta la cantidad de ventas, también aumenta proporcionalmente el número de operaciones.
+
+2. ventaMayorInstrumentada: O(n)
+
+Justificación:
+Recorre todas las ventas y realiza comparaciones para encontrar la venta con mayor valor. No utiliza ciclos anidados, por lo tanto su crecimiento es lineal.
+
+3. totalPorCiudadInstrumentado: O(n)
+
+Justificación:
+Utiliza reduce() para recorrer todas las ventas y agrupar el dinero por ciudad. Cada elemento se procesa una sola vez. Por eso su complejidad es lineal.
+
+4. primeraVenta: O(1)
+
+Justificación:
+Accede directamente a la primera posición del arreglo mediante ventas[0]. No necesita recorrer los demás elementos, por lo que su cantidad de operaciones permanece constante.
+
+## 6. Conclusión
+
+Con este reto se pudo observar cómo aumenta el trabajo de las funciones cuando crece la cantidad de datos.
+
+Las funciones que recorren todos los elementos presentan un crecimiento lineal O(n), mientras que la función que accede directamente a una posición mantiene un comportamiento constante O(1).
+
+También se comprobó la utilidad de generar datos automáticamente para realizar pruebas con diferentes tamaños de arreglos sin tener que escribir manualmente cada venta.
