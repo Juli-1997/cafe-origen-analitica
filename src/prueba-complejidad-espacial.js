@@ -1,4 +1,3 @@
-
 /**
  * Prueba de complejidad espacial.
  *

@@ -1,4 +1,3 @@
-
 /**
  * Generador de ventas de Café Origen.
  *

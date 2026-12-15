@@ -431,3 +431,142 @@ Se tuvo en cuenta la observación. En el informe se aclaró que las proyecciones
 
 **Resultado de la revisión:**
 
+---DÍA 3---
+# Día 3 – Optimización de clientes recurrentes
+
+## 1. Entender el problema
+
+El objetivo de este ejercicio es optimizar la función que identifica los clientes que realizaron más de una compra.
+
+**Entrada:** un arreglo de ventas. Cada venta contiene información del cliente mediante la propiedad `cliente`.
+
+**Salida:** un arreglo con los identificadores de los clientes que aparecen más de una vez.
+
+**Restricciones:**
+- Las tres versiones deben devolver los mismos clientes.
+- El orden de los resultados puede cambiar.
+- Las versiones optimizadas deben procesar 100.000 ventas en menos de un segundo.
+- Se deben utilizar las estructuras `Set` y `Map`.
+
+## 2. Ejemplos y casos borde
+
+Se identificaron los siguientes casos para comprobar el funcionamiento:
+
+| Caso | Entrada | Resultado esperado |
+|---|---|---|
+| Arreglo vacío | `[]` | `[]` |
+| Un solo cliente | C01 | `[]` |
+| Cliente repetido | C01, C02, C01 | C01 |
+| Varios clientes repetidos | C01, C02, C01, C02 | C01, C02 |
+| Ningún cliente repetido | C01, C02, C03 | `[]` |
+
+También se realizaron pruebas con los datos originales del Día 1 y con 5.000 ventas generadas aleatoriamente.
+
+## 3. Fuerza bruta
+
+La primera solución fue `clientesRecurrentes`, implementada mediante recorridos anidados y búsquedas con `includes()`.
+
+Esta solución compara los clientes y verifica si ya fueron agregados al arreglo de recurrentes.
+
+**Complejidad temporal:** O(n²).
+
+**Complejidad espacial:** O(n), porque puede almacenar hasta n clientes recurrentes.
+
+El problema de esta implementación es que realiza búsquedas repetidas y aumenta considerablemente el tiempo cuando crece la cantidad de ventas.
+
+## 4. Idea de optimización
+
+Para evitar las búsquedas repetidas se utilizaron dos estructuras de datos:
+
+**Solución con Set:**
+
+- `vistos`: guarda los clientes que ya aparecieron.
+- `recurrentes`: guarda los clientes que aparecen más de una vez.
+- `has()` permite consultar si un cliente ya existe.
+- `add()` permite agregar clientes sin duplicarlos.
+
+Su complejidad temporal promedio es O(n) y su complejidad espacial es O(u), donde u representa la cantidad de clientes diferentes.
+
+**Solución con Map:**
+
+Se implementó `comprasPorCliente(ventas)` para contar cuántas compras realizó cada cliente.
+
+- `set()` guarda y actualiza la cantidad de compras.
+- `get()` permite consultar el contador.
+- `has()` permite comprobar si el cliente ya tiene un registro.
+
+Después, `clientesRecurrentesMap(ventas)` obtiene los clientes cuyo contador es mayor que uno.
+
+Su complejidad temporal promedio es O(n) y su complejidad espacial es O(u).
+
+## 5. Implementación y pruebas
+
+Se implementaron las funciones:
+
+- `clientesRecurrentesSet(ventas)`.
+- `comprasPorCliente(ventas)`.
+- `clientesRecurrentesMap(ventas)`.
+
+Se compararon las tres versiones ordenando sus resultados antes de verificar si eran iguales.
+
+**Resultados de las pruebas:**
+
+| Conjunto de prueba | Original vs. Set | Original vs. Map |
+|---|---|---|
+| Datos del Día 1 (12 ventas) | Correcto | Correcto |
+| 5.000 ventas generadas | Correcto | Correcto |
+
+Las dos comparaciones devolvieron `true` en ambos conjuntos de prueba.
+
+## 6. Medición del rendimiento
+
+Se utilizaron `console.time()` y `console.timeEnd()` para medir el tiempo de ejecución de las tres versiones.
+
+**Resultados obtenidos:**
+
+| Cantidad de ventas | Original   | Set       | Map      |
+|-------------------:|-----------:|----------:|---------:|
+| 1.000              | 8.58 ms    | 0.659 ms  | 2.358 ms |
+| 10.000             | 690.326 ms | 6.899 ms  | 7.332 ms |
+| 100.000            | No medida  | 65.856 ms | 51.045 ms|
+
+
+### Análisis de resultados
+
+Las versiones con Set y Map lograron procesar 100.000 ventas en menos de un segundo.
+
+Con 100.000 ventas:
+- La versión Set tardó 65.856 ms.
+- La versión Map tardó 51.045 ms.
+
+En esta prueba, Map obtuvo el menor tiempo con 100.000 ventas. Sin embargo, ambas soluciones cumplen el objetivo.
+
+La versión original pasó de 8.58 ms con 1.000 ventas a 690.326 ms con 10.000 ventas, mostrando el crecimiento considerable de su costo.
+
+## 7. Intercambio entre tiempo y memoria
+
+La optimización permite reducir el tiempo de ejecución, pero utiliza estructuras adicionales en memoria.
+
+La versión con Set mantiene dos conjuntos: uno para los clientes vistos y otro para los recurrentes.
+
+La versión con Map almacena los clientes y la cantidad de compras de cada uno.
+
+En ambos casos, la memoria adicional tiene complejidad O(u), donde u es la cantidad de clientes diferentes. En el peor caso, puede ser O(n).
+
+Esto significa que se utiliza más memoria para evitar búsquedas repetidas y mejorar el tiempo de ejecución.
+
+Es un intercambio conveniente para este ejercicio porque las nuevas versiones procesan 100.000 ventas en menos de un segundo.
+
+## 8. Conclusiones
+
+En este ejercicio se aplicó el método de resolución de retos: entender el problema, identificar casos de prueba, analizar la fuerza bruta, proponer una optimización, implementarla y comprobar sus resultados.
+
+Se comprobó que utilizar Set y Map permite reducir la complejidad temporal promedio de O(n²) a O(n).
+
+Las pruebas confirmaron que las tres versiones devuelven los mismos clientes y que las soluciones optimizadas cumplen el límite de tiempo establecido.
+
+Finalmente, se identificó que mejorar el tiempo de ejecución implica utilizar memoria adicional para almacenar los clientes y sus registros.
+
+Por lo tanto, las estructuras Set y Map son alternativas eficientes para resolver el problema de clientes recurrentes.
+
+
