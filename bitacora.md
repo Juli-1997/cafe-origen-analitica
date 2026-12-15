@@ -135,7 +135,7 @@ Resultado: Las dos ventas quedaron agrupadas en una sola ciudad: Bogotá, con un
 
 --SEMANA 2: DÍA 2----
 
-# RETO 5 - GENERACIÓN DE DATOS Y MEDICIÓN DE OPERACIONES
+# RETO 5 y 6 - GENERACIÓN DE DATOS Y MEDICIÓN DE OPERACIONES
 
 ## 1. Generación de datos
 
@@ -185,7 +185,20 @@ Se realizaron pruebas con cuatro tamaños diferentes:
 
 Los resultados se obtuvieron ejecutando el archivo medir.js.
 
-[PEGAR AQUÍ LA TABLA REAL QUE MUESTRA LA CONSOLA]
+==============================================
+       CAFÉ ORIGEN - MEDICIÓN DE OPERACIONES
+==============================================
+┌─────────┬────────────────────┬───────────────┬─────────────┬──────────────────┬───────────────┐
+│ (index) │ Cantidad de ventas │ Total vendido │ Venta mayor │ Total por ciudad │ Primera venta │
+├─────────┼────────────────────┼───────────────┼─────────────┼──────────────────┼───────────────┤
+│ 0       │ 100                │ 200           │ 304         │ 300              │ 1             │
+│ 1       │ 1000               │ 2000          │ 3004        │ 3000             │ 1             │
+│ 2       │ 10000              │ 20000         │ 30003       │ 30000            │ 1             │
+│ 3       │ 100000             │ 200000        │ 300002      │ 300000           │ 1             │
+└─────────┴────────────────────┴───────────────┴─────────────┴──────────────────┴───────────────┘
+==============================================
+             FIN DE LA MEDICIÓN
+==============================================
 
 ## 4. Comparación de las predicciones
 
@@ -227,3 +240,95 @@ Con este reto se pudo observar cómo aumenta el trabajo de las funciones cuando 
 Las funciones que recorren todos los elementos presentan un crecimiento lineal O(n), mientras que la función que accede directamente a una posición mantiene un comportamiento constante O(1).
 
 También se comprobó la utilidad de generar datos automáticamente para realizar pruebas con diferentes tamaños de arreglos sin tener que escribir manualmente cada venta.
+
+---Reto 7: Análisis de complejidad espacial----
+
+## 1. Objetivo
+
+Analizar el consumo de memoria de las funciones del motor de analítica de Café Origen. Se compararon dos formas de calcular el total vendido en una ciudad: una utilizando métodos encadenados (`map`, `filter` y `reduce`) y otra utilizando un único recorrido con `for...of`.
+
+## 2. Implementación de las dos versiones
+
+Se implementaron las siguientes funciones:
+
+- `totalCiudadCadena(ventas, ciudad)`: utiliza `map`, `filter`, `map` y `reduce` para normalizar las ciudades, seleccionar las ventas correspondientes y calcular el total.
+- `totalCiudadUnaPasada(ventas, ciudad)`: utiliza un ciclo `for...of` para realizar el cálculo directamente sin crear arreglos intermedios.
+
+## 3. Prueba con 10.000 ventas
+
+Se utilizó el generador `generarVentas(10000)` para crear 10.000 ventas aleatorias.
+
+Ciudad analizada: Medellín.
+
+| Característica       | Versión encadenada | Una pasada |
+|----------------------|-------------------:|-----------:|
+| Cantidad de ventas   | 10.000             | 10.000     |
+| Recorridos           | 4                  | 1          |
+| Arreglos intermedios | 3                  | 0          |
+| Complejidad temporal | O(n)               | O(n)       |
+| Complejidad espacial | O(n)               | O(1)       |
+| Total vendido        | 503.565.000        |503.565.000 |
+
+**Resultado:** las dos funciones devolvieron exactamente el mismo valor, por lo tanto, ambas realizan correctamente el cálculo.
+
+## 4. Análisis de complejidad temporal
+
+La versión encadenada realiza cuatro operaciones principales:
+
+1. `map()` recorre las ventas y crea un nuevo arreglo con las ciudades normalizadas.
+2. `filter()` recorre ese arreglo y selecciona las ventas de la ciudad indicada.
+3. `map()` crea otro arreglo con los valores de las ventas seleccionadas.
+4. `reduce()` recorre los valores y calcula la suma total.
+
+Aunque se realizan cuatro recorridos, la complejidad temporal sigue siendo O(n), porque en Big O se ignoran las constantes. Por eso O(4n) se simplifica a O(n).
+
+La versión de un solo recorrido utiliza `for...of` y realiza el cálculo directamente en una sola iteración sobre las ventas. Su complejidad temporal también es O(n).
+
+## 5. Análisis de complejidad espacial
+
+La versión encadenada tiene complejidad espacial O(n), porque crea tres arreglos intermedios. Además, el primer `map()` crea una copia de cada objeto de venta con la ciudad normalizada.
+
+La versión de un solo recorrido tiene complejidad espacial O(1), porque solamente utiliza una variable acumuladora y una variable para la ciudad normalizada. No crea arreglos adicionales.
+
+## 6. Clasificación espacial de las funciones del motor
+
+| Función              | Complejidad espacial | Justificación                                    |
+|----------------------|----------------------|--------------------------------------------------|
+| `valorVenta`         | O(1)                 | Realiza una multiplicación y devuelve un número. |
+| `totalVendido`       | O(1)                 | Utiliza un acumulador.                           |
+| `totalUnidades`      | O(1)                 | Utiliza una variable acumuladora.                |
+| `ventaMayorValor`    | O(1)                 | Guarda solamente la venta de mayor valor.        |
+| `ventasDeCiudad`     | O(1)                 | Acumula el total sin crear arreglos.             |
+| `promedioPorVenta`   | O(1)                 | Utiliza dos variables acumuladoras.              |
+| `totalVendidoM`      | O(n)                 | `filter()` y `map()` crean arreglos.             |
+| `unidadesVendidasM`  | O(n)                 | Crea arreglos intermedios con `filter()` y `map()`. |
+| `ventasPorCiudadM`   | O(n)                 | Crea arreglos con `filter()` y `map()`.          |
+| `totalPorCiudad`     | O(n)                 | Crea un objeto para almacenar los totales por ciudad. |
+|`unidadesPorProducto` | O(n)                 | Crea un objeto con las unidades acumuladas por producto. |
+|`topProductosPorValor`| O(n)                 | Crea un objeto de acumulación y arreglos para ordenar y devolver el ranking. |
+| `ventasDelDia`       | O(n)                 | `filter()` crea un arreglo con las ventas encontradas. |
+| `clientesRecurrentes`| O(n)                 | Almacena los clientes recurrentes en un arreglo. |
+| `clientesRecurrentesOptimizado` | O(n)      | Utiliza dos conjuntos (`Set`) para almacenar clientes. |
+| `totalCiudadCadena`  | O(n)                 | Crea tres arreglos intermedios. |
+|`totalCiudadUnaPasada`| O(1)                 | Utiliza variables auxiliares sin crear arreglos. |
+
+**Nota:** En las funciones que agrupan por ciudad o producto, el espacio depende de la cantidad de elementos diferentes encontrados. En el peor caso puede crecer proporcionalmente a n.
+
+## 7. Decisión para el motor de analítica
+
+Se recomienda utilizar `totalCiudadUnaPasada()` como implementación principal del motor.
+
+Aunque las dos versiones tienen complejidad temporal O(n), la versión de un solo recorrido utiliza menos memoria porque no crea arreglos intermedios.
+
+La versión encadenada se conserva para demostrar la comparación entre ambos enfoques y porque puede resultar más sencilla de leer en algunos casos.
+
+Esta decisión busca mejorar el uso de los recursos del servidor, especialmente cuando se trabaja con grandes cantidades de ventas y existe una limitación de memoria.
+
+## 8. Conclusión
+
+Con este reto se comprobó que dos algoritmos pueden tener la misma complejidad temporal y consumir cantidades diferentes de memoria.
+
+La versión encadenada y la versión de un solo recorrido obtuvieron el mismo resultado con 10.000 ventas. Sin embargo, la segunda utiliza menos memoria, porque trabaja directamente con cada venta y no necesita crear arreglos adicionales.
+
+Por lo tanto, al desarrollar un motor de analítica no solamente es importante analizar cuánto tarda una función, sino también cuánta memoria necesita para ejecutarse.
+

@@ -303,6 +303,52 @@ function clientesRecurrentesOptimizado(ventas) {
 }
 
 
+/**
+ * Calcula el total vendido en una ciudad usando métodos de arreglos.
+ * @param {Array} ventas
+ * @param {string} ciudad
+ * @returns {number}
+ */
+function totalCiudadCadena(ventas, ciudad) {
+  const ciudadNormalizada = ciudad.trim().toLowerCase();
+
+  return ventas
+    .map(venta => ({
+      ...venta,
+      ciudad: venta.ciudad.trim().toLowerCase()
+    }))
+    .filter(venta =>
+      venta.cantidad > 0 &&
+      venta.ciudad === ciudadNormalizada
+    )
+    .map(venta => valorVenta(venta))
+    .reduce((total, valor) => total + valor, 0);
+}
+
+
+/**
+ * Calcula el total vendido en una ciudad usando un solo recorrido.
+ * @param {Array} ventas
+ * @param {string} ciudad
+ * @returns {number}
+ */
+function totalCiudadUnaPasada(ventas, ciudad) {
+  let total = 0;
+  const ciudadNormalizada = ciudad.trim().toLowerCase();
+
+  for (const venta of ventas) {
+    if (
+      venta.cantidad > 0 &&
+      venta.ciudad.trim().toLowerCase() === ciudadNormalizada
+    ) {
+      total += valorVenta(venta);
+    }
+  }
+
+  return total;
+}
+
+
 //Funciones
 
 module.exports = {
@@ -320,7 +366,9 @@ module.exports = {
   topProductosPorValor,
   ventasDelDia,
   clientesRecurrentes,
-  clientesRecurrentesOptimizado
+  clientesRecurrentesOptimizado,
+  totalCiudadCadena,
+  totalCiudadUnaPasada
 };
 
 
