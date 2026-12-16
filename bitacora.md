@@ -569,7 +569,6 @@ Finalmente, se identificó que mejorar el tiempo de ejecución implica utilizar 
 
 Por lo tanto, las estructuras Set y Map son alternativas eficientes para resolver el problema de clientes recurrentes.
 
-
 ## Complementos y conteo de frecuencias con Map
 
 ### 1. Entender el problema
@@ -661,3 +660,76 @@ El uso de Map permite resolver búsquedas de complementos y conteos de frecuenci
 
 La solución optimizada evita comparar todos los pares del catálogo y permite contar productos y clientes mediante claves y valores.
 
+
+## Ventana deslizante y dos punteros
+
+### 1. Mejor semana por fuerza bruta
+
+Se implementó `mejorSemanaBruta(dias, k)`, que calcula desde cero la suma de cada bloque de k días y conserva el bloque con mayor total.
+
+Complejidad:
+- Tiempo: O(n × k).
+- Espacio: O(1).
+
+### 2. Mejor semana con ventana deslizante
+
+Se implementó `mejorSemana(dias, k)`.
+
+Primero calcula la suma de los primeros k días. Después, para avanzar la ventana, suma el nuevo día y resta el día que sale.
+
+Complejidad:
+- Tiempo: O(n).
+- Espacio: O(1).
+
+### 3. Traza de las tres primeras ventanas
+
+| Ventana | Días | Total |
+|---|---|---:|
+| 1 | 1 al 7 | 3230 |
+| 2 | 2 al 8 | 3210 |
+| 3 | 3 al 9 | 3090 |
+
+### 4. Resultado de septiembre
+
+La mejor semana comienza en el día 24 y termina en el día 30.
+
+Total: 3670 miles de pesos ($3.670.000).
+
+### 5. Comparación de las versiones
+
+Se compararon la fuerza bruta y la ventana deslizante con:
+- Los 30 días de septiembre.
+- 100.000 días generados aleatoriamente.
+
+Las dos versiones devolvieron los mismos resultados en ambos conjuntos de prueba.
+
+### 6. Dos punteros: par más cercano
+
+Se implementó `parMasCercano(precios, presupuesto)` utilizando dos punteros sobre una copia del catálogo ordenada de menor a mayor precio.
+
+Si la suma supera el presupuesto, se mueve el puntero derecho. Si no lo supera, se guarda la combinación y se mueve el izquierdo para buscar una suma mayor.
+
+Complejidad:
+- Ordenamiento: O(n log n).
+- Recorrido con dos punteros: O(n).
+- Complejidad total: O(n log n).
+- Espacio adicional: O(n), por la copia ordenada.
+
+### 7. Resultados de las pruebas
+
+| Presupuesto | Resultado | Total |
+|---:|---|---:|
+| 100.000 | Filtros de papel + Origen Huila 1 kg | 97.000 |
+| 140.000 | Origen Sierra 500 g + Prensa francesa | 140.000 |
+| 40.000 | Sin combinación | null |
+
+También se comprobó que:
+- Si k es mayor que la cantidad de días, se devuelve null.
+- Si no hay dos productos que respeten el presupuesto, se devuelve null.
+- La suma encontrada nunca supera el presupuesto.
+
+### 8. Conclusión
+
+La ventana deslizante evita volver a sumar todos los elementos de cada bloque, reduciendo el tiempo de O(n × k) a O(n).
+
+La técnica de dos punteros permite buscar una combinación válida mediante un recorrido lineal después de ordenar los precios. El costo total es O(n log n).

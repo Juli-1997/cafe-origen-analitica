@@ -509,6 +509,116 @@ function primerClienteUnico(ventas) {
   return null;
 }
 
+/**
+ * Rsto 11: encontrar la mejor semana por fuerza bruta.
+ * Suma desde cero cada bloque de k días.
+ */
+function mejorSemanaBruta(dias, k) {
+  if (k <= 0 || k > dias.length) {
+    return null;
+  }
+
+  let mejorTotal = 0;
+  let mejorInicio = 0;
+
+  for (let i = 0; i <= dias.length - k; i++) {
+    let total = 0;
+
+    for (let j = i; j < i + k; j++) {
+      total += dias[j];
+    }
+
+    if (total > mejorTotal || i === 0) {
+      mejorTotal = total;
+      mejorInicio = i;
+    }
+  }
+
+  return {
+    total: mejorTotal,
+    diaInicio: mejorInicio + 1
+  };
+}
+
+/**
+ * Encontrar la mejor semana utilizando ventana deslizante.
+ * Calcula la primera ventana y después actualiza el total.
+ */
+function mejorSemana(dias, k) {
+  if (k <= 0 || k > dias.length) {
+    return null;
+  }
+
+  let totalActual = 0;
+
+  // Calcular la primera ventana.
+  for (let i = 0; i < k; i++) {
+    totalActual += dias[i];
+  }
+
+  let mejorTotal = totalActual;
+  let mejorInicio = 0;
+
+  // Deslizar la ventana por el arreglo.
+  for (let i = k; i < dias.length; i++) {
+    totalActual += dias[i];
+    totalActual -= dias[i - k];
+
+    if (totalActual > mejorTotal) {
+      mejorTotal = totalActual;
+      mejorInicio = i - k + 1;
+    }
+  }
+
+  return {
+    total: mejorTotal,
+    diaInicio: mejorInicio + 1
+  };
+}
+
+/**
+ * Encontrar dos productos con la suma más cercana
+ * posible al presupuesto, sin superarlo.
+ * Utiliza dos punteros sobre los precios ordenados.
+ */
+function parMasCercano(catalogo, presupuesto) {
+  if (catalogo.length < 2) {
+    return null;
+  }
+
+  // Copiar y ordenar por precio, de menor a mayor.
+  const productosOrdenados = [...catalogo].sort(
+    (a, b) => a.precio - b.precio
+  );
+
+  let izquierda = 0;
+  let derecha = productosOrdenados.length - 1;
+
+  let mejorPar = null;
+  let mejorSuma = -1;
+
+  while (izquierda < derecha) {
+    const productoIzquierdo = productosOrdenados[izquierda];
+    const productoDerecho = productosOrdenados[derecha];
+
+    const suma = productoIzquierdo.precio + productoDerecho.precio;
+
+    if (suma <= presupuesto) {
+      if (suma > mejorSuma) {
+        mejorSuma = suma;
+        mejorPar = [productoIzquierdo, productoDerecho];
+      }
+
+      // Buscamos una suma mayor.
+      izquierda++;
+    } else {
+      // La suma supera el presupuesto: reducimos el precio mayor.
+      derecha--;
+    }
+  }
+
+  return mejorPar;
+}
 
 
 //Funciones
@@ -537,7 +647,10 @@ module.exports = {
   comboRegalo,
   comboRegaloOptimizado,
   productoEstrellaPorCiudad,
-  primerClienteUnico
+  primerClienteUnico,
+  mejorSemanaBruta,
+  mejorSemana,
+  parMasCercano
 };
 
 
