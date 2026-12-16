@@ -82,6 +82,39 @@ Para las funciones lineales se utiliza un factor de 100. Para `clientesRecurrent
 | `totalCiudadCadena` | 1.229 ms | 122.9 ms |
 | `totalCiudadUnaPasada` | 0.666 ms | 66.6 ms |
 
+Clasificación espacial de las funciones del motor
+
+| Función              | Complejidad espacial | Justificación                                    |
+|----------------------|----------------------|--------------------------------------------------|
+| `valorVenta`         | O(1)                 | Realiza una multiplicación y devuelve un número. |
+| `totalVendido`       | O(1)                 | Utiliza un acumulador.                           |
+| `totalUnidades`      | O(1)                 | Utiliza una variable acumuladora.                |
+| `ventaMayorValor`    | O(1)                 | Guarda solamente la venta de mayor valor.        |
+| `ventasDeCiudad`     | O(1)                 | Acumula el total sin crear arreglos.             |
+| `promedioPorVenta`   | O(1)                 | Utiliza dos variables acumuladoras.              |
+| `totalVendidoM`      | O(n)                 | `filter()` y `map()` crean arreglos.             |
+| `unidadesVendidasM`  | O(n)                 | Crea arreglos intermedios con `filter()` y `map()`. |
+| `ventasPorCiudadM`   | O(n)                 | Crea arreglos con `filter()` y `map()`.          |
+| `totalPorCiudad`     | O(n)                 | Crea un objeto para almacenar los totales por ciudad. |
+|`unidadesPorProducto` | O(n)                 | Crea un objeto con las unidades acumuladas por producto. |
+|`topProductosPorValor`| O(n)                 | Crea un objeto de acumulación y arreglos para ordenar y devolver el ranking. |
+| `ventasDelDia`       | O(n)                 | `filter()` crea un arreglo con las ventas encontradas. |
+| `clientesRecurrentes`| O(n)                 | Almacena los clientes recurrentes en un arreglo. |
+| `clientesRecurrentesOptimizado` | O(n)      | Utiliza dos conjuntos (`Set`) para almacenar clientes. |
+| `totalCiudadCadena`  | O(n)                 | Crea tres arreglos intermedios. |
+|`totalCiudadUnaPasada`| O(1)                 | Utiliza variables auxiliares sin crear arreglos. |
+| `clientesRecurrentesSet` | Identifica clientes recurrentes utilizando conjuntos. | O(n) promedio | O(u) | Recorre las ventas una vez y utiliza dos conjuntos para identificar clientes repetidos. |
+| `comprasPorCliente` | Cuenta cuántas compras realizó cada cliente. | O(n) promedio | O(u) | Recorre las ventas y almacena el conteo de cada cliente en un Map. |
+| `clientesRecurrentesMap` | Identifica clientes con más de una compra utilizando un Map. | O(n) promedio | O(u) | Cuenta las compras por cliente y después identifica los que tienen más de una. |
+| `comboRegalo` | Busca dos productos que sumen un presupuesto. | O(p²) | O(1) | Compara cada producto con los siguientes mediante recorridos anidados. |
+| `comboRegaloOptimizado` | Busca una combinación de dos productos utilizando un Map. | O(p) promedio | O(p) | Recorre el catálogo una vez y consulta los precios complementarios en un Map. |
+| `productoEstrellaPorCiudad` | Encuentra el producto con más apariciones en cada ciudad. | O(n) promedio | O(c × p) | Utiliza Maps anidados para contar productos por ciudad. |
+| `primerClienteUnico` | Encuentra el primer cliente que realizó una sola compra. | O(n) promedio | O(u) | Cuenta las compras con un Map y realiza otro recorrido para encontrar el primer cliente único. |
+| `mejorSemanaBruta` | Busca la semana con mayores ventas mediante ventanas repetidas. | O(n × k) | O(1) | Calcula nuevamente la suma de cada ventana de k días. |
+| `mejorSemana` | Encuentra la semana con mayores ventas utilizando ventana deslizante. | O(n) | O(1) | Reutiliza la suma anterior, restando el primer día y agregando el siguiente. |
+| `parMasCercano` | Busca dos productos cuyo precio se acerque al presupuesto. | O(p log p) | O(p) | Ordena una copia del catálogo y utiliza dos punteros para buscar la combinación. |
+
+
 **Consideraciones:** estas proyecciones son aproximaciones matemáticas. El tiempo real puede cambiar por la memoria disponible, el procesador, Node.js y la distribución de los datos. Para `topProductosPorValor` se mantiene el número de productos del generador actual. La proyección de `valorVenta` corresponde a un millón de llamadas individuales.
 
 ## 5. Riesgos identificados
@@ -159,3 +192,44 @@ Por lo tanto, se recomienda priorizar las funciones cuadráticas y reducir la cr
 
 El objetivo es identificar qué funciones requieren más recursos, cómo cambia su rendimiento al aumentar la cantidad de registros y qué optimizaciones se pueden aplicar al código.
 
+## 9. Comparación del reporte v0.1 y v1.0
+
+Se realizó una comparación del tiempo total de ejecución de las dos versiones del reporte, utilizando 10.000 y 100.000 ventas generadas.
+
+Para cada versión y tamaño de datos se realizaron cinco ejecuciones. Se tomó la mediana de los tiempos registrados.
+
+### Resultados
+
+| Cantidad de ventas | Reporte v0.1 | Reporte v1.0 | Diferencia |
+|---:|---:|---:|---:|
+| 10.000 | 163.17 ms | 159.24 ms | 3.93 ms a favor de v1.0 |
+| 100.000 | 195.92 ms | 236.18 ms | 40.26 ms a favor de v0.1 |
+
+### Interpretación
+
+Con 10.000 ventas, el reporte v1.0 tardó aproximadamente un 2.4 % menos que el reporte v0.1.
+
+Sin embargo, con 100.000 ventas, el reporte v1.0 tardó aproximadamente un 20.6 % más.
+
+Esto se debe tener en cuenta porque la versión 1.0 incorpora más funcionalidades y realiza cálculos adicionales, como:
+
+- Identificación de clientes recurrentes.
+- Producto estrella por ciudad.
+- Búsqueda de combinaciones de regalo.
+- Identificación de clientes para cupones.
+- Cálculo de la mejor semana.
+- Búsqueda de combinaciones de productos cercanas a un presupuesto.
+
+Por lo tanto, las dos versiones no realizan exactamente la misma cantidad de trabajo. El reporte v1.0 ofrece más información, pero también ejecuta más operaciones.
+
+### Consideraciones de la medición
+
+Las mediciones corresponden a procesos completos de Node.js e incluyen el arranque del entorno y la generación aleatoria de las ventas.
+
+Los datos generados pueden variar entre ejecuciones. Por esta razón, los tiempos representan una comparación aproximada y no una medición aislada de cada función.
+
+### Conclusión de la comparación
+
+La versión 1.0 amplía las capacidades analíticas del proyecto y utiliza estrategias de optimización como Set, Map, ventana deslizante y dos punteros.
+
+Aunque el tiempo total no fue menor en todas las pruebas, las nuevas funcionalidades permiten responder más preguntas sobre las ventas y los clientes. La optimización debe evaluarse considerando tanto el tiempo de ejecución como la cantidad de trabajo realizado.

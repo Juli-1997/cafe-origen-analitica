@@ -311,6 +311,17 @@ La versión de un solo recorrido tiene complejidad espacial O(1), porque solamen
 | `clientesRecurrentesOptimizado` | O(n)      | Utiliza dos conjuntos (`Set`) para almacenar clientes. |
 | `totalCiudadCadena`  | O(n)                 | Crea tres arreglos intermedios. |
 |`totalCiudadUnaPasada`| O(1)                 | Utiliza variables auxiliares sin crear arreglos. |
+| `clientesRecurrentesSet` | Identifica clientes recurrentes utilizando conjuntos. | O(n) promedio | O(u) | Recorre las ventas una vez y utiliza dos conjuntos para identificar clientes repetidos. |
+| `comprasPorCliente` | Cuenta cuántas compras realizó cada cliente. | O(n) promedio | O(u) | Recorre las ventas y almacena el conteo de cada cliente en un Map. |
+| `clientesRecurrentesMap` | Identifica clientes con más de una compra utilizando un Map. | O(n) promedio | O(u) | Cuenta las compras por cliente y después identifica los que tienen más de una. |
+| `comboRegalo` | Busca dos productos que sumen un presupuesto. | O(p²) | O(1) | Compara cada producto con los siguientes mediante recorridos anidados. |
+| `comboRegaloOptimizado` | Busca una combinación de dos productos utilizando un Map. | O(p) promedio | O(p) | Recorre el catálogo una vez y consulta los precios complementarios en un Map. |
+| `productoEstrellaPorCiudad` | Encuentra el producto con más apariciones en cada ciudad. | O(n) promedio | O(c × p) | Utiliza Maps anidados para contar productos por ciudad. |
+| `primerClienteUnico` | Encuentra el primer cliente que realizó una sola compra. | O(n) promedio | O(u) | Cuenta las compras con un Map y realiza otro recorrido para encontrar el primer cliente único. |
+| `mejorSemanaBruta` | Busca la semana con mayores ventas mediante ventanas repetidas. | O(n × k) | O(1) | Calcula nuevamente la suma de cada ventana de k días. |
+| `mejorSemana` | Encuentra la semana con mayores ventas utilizando ventana deslizante. | O(n) | O(1) | Reutiliza la suma anterior, restando el primer día y agregando el siguiente. |
+| `parMasCercano` | Busca dos productos cuyo precio se acerque al presupuesto. | O(p log p) | O(p) | Ordena una copia del catálogo y utiliza dos punteros para buscar la combinación. |
+
 
 **Nota:** En las funciones que agrupan por ciudad o producto, el espacio depende de la cantidad de elementos diferentes encontrados. En el peor caso puede crecer proporcionalmente a n.
 
@@ -733,3 +744,128 @@ También se comprobó que:
 La ventana deslizante evita volver a sumar todos los elementos de cada bloque, reduciendo el tiempo de O(n × k) a O(n).
 
 La técnica de dos punteros permite buscar una combinación válida mediante un recorrido lineal después de ordenar los precios. El costo total es O(n log n).
+
+---
+
+# CIERRE GENERAL DEL PROYECTO – CAFÉ ORIGEN
+
+## 1. Resumen de los 12 MiniRetos
+
+Durante el desarrollo del proyecto se trabajaron diferentes problemas de análisis de ventas. Cada reto permitió practicar estructuras de datos, recorridos, optimización de algoritmos y medición del rendimiento.
+
+### MiniReto 1. Análisis básico de ventas
+
+Se implementaron funciones para consultar información de las ventas, como el valor de una venta, el total vendido, las unidades vendidas, la venta de mayor valor, el promedio por venta y las ventas de una ciudad.
+
+**Estrategia:** utilizar ciclos para recorrer los arreglos y acumuladores para obtener los resultados.
+
+### MiniReto 2. Pruebas y casos borde
+
+Se probaron las funciones con arreglos completos, arreglos de un solo elemento y arreglos vacíos. También se realizaron trazas manuales para comprobar los cálculos.
+
+**Estrategia:** identificar las entradas especiales, establecer resultados esperados y comparar estos resultados con la ejecución del programa.
+
+### MiniReto 3. Métodos de arreglos y agrupación
+
+Se implementaron versiones con `filter()`, `map()` y `reduce()`. También se trabajó con agrupaciones por ciudad y producto, y con la selección de los productos más vendidos por valor.
+
+**Estrategia:** dividir el procesamiento en filtrado, transformación y acumulación. Se utilizaron objetos como diccionarios para agrupar información.
+
+### MiniReto 4. Depuración y normalización de datos
+
+Se corrigieron problemas al agrupar ciudades que tenían diferencias de espacios o mayúsculas y minúsculas.
+
+**Estrategia:** utilizar `trim()` y `toLowerCase()` para normalizar los nombres antes de utilizarlos como claves.
+
+### MiniReto 5. Generación de datos
+
+Se creó un generador de ventas que permite producir diferentes cantidades de registros para probar el motor de analítica.
+
+**Estrategia:** utilizar arreglos de productos y ciudades, seleccionar valores aleatorios y construir registros con la misma estructura de los datos originales.
+
+### MiniReto 6. Medición de operaciones
+
+Se analizaron las operaciones realizadas por las funciones con diferentes cantidades de ventas: 100, 1.000, 10.000 y 100.000 registros.
+
+**Estrategia:** contar las operaciones y observar cómo aumenta el trabajo cuando crece el tamaño de los datos.
+
+### MiniReto 7. Complejidad espacial
+
+Se estudió la cantidad de memoria adicional que utilizan los algoritmos, comparando soluciones que crean estructuras nuevas con otras que trabajan directamente sobre los datos.
+
+**Estrategia:** identificar arreglos, objetos, conjuntos y mapas adicionales para estimar el espacio utilizado.
+
+### MiniReto 8. Medición del rendimiento
+
+Se midieron los tiempos de ejecución de las funciones y se compararon diferentes implementaciones.
+
+**Estrategia:** ejecutar varias pruebas, utilizar la mediana de los tiempos y analizar los resultados sin confundir las mediciones con estimaciones.
+
+### MiniReto 9. Clientes recurrentes
+
+Se desarrollaron diferentes soluciones para identificar clientes que realizan más de una compra.
+
+**Estrategia:** comenzar con recorridos anidados y búsquedas con `includes()`. Después se optimizó el proceso utilizando `Set` y `Map`, reduciendo el tiempo promedio de O(n²) a O(n).
+
+### MiniReto 10. Análisis mediante Map y búsqueda de combinaciones
+
+Se implementaron funciones para encontrar dos productos que sumen un presupuesto, identificar el producto más vendido por ciudad y encontrar el primer cliente que aparece una sola vez.
+
+**Estrategia:** utilizar `Map` para almacenar frecuencias y búsquedas por precio. Se comparó una solución de fuerza bruta con otra que utiliza complementos y consultas en tiempo promedio constante.
+
+### MiniReto 11. Ventana deslizante
+
+Se buscó el período de siete días con mayores ventas, comparando una solución de fuerza bruta con una optimizada.
+
+**Estrategia:** reutilizar la suma de la ventana anterior, restando el valor que sale y agregando el nuevo valor. Se redujo la complejidad temporal de O(n × k) a O(n).
+
+### MiniReto 12. Dos punteros
+
+Se implementó una búsqueda de dos productos cuya suma fuera la más cercana a un presupuesto sin superarlo.
+
+**Estrategia:** ordenar una copia del catálogo y utilizar dos punteros. Según el resultado de la suma, se mueve el puntero izquierdo o el derecho. La complejidad total es O(n log n), considerando el ordenamiento.
+
+## 2. Estrategias de optimización utilizadas
+
+A lo largo del proyecto se aplicaron diferentes técnicas para mejorar las soluciones iniciales:
+
+| Técnica | Aplicación | Beneficio |
+|---|---|---|
+| Diccionarios con objetos | Agrupación por ciudad y producto | Evitar búsquedas repetidas y organizar los datos por claves. |
+| Métodos de arreglos | `filter()`, `map()` y `reduce()` | Separar las etapas de procesamiento. |
+| Normalización | `trim()` y `toLowerCase()` | Evitar grupos duplicados por diferencias de escritura. |
+| Set | Clientes recurrentes | Consultar elementos y evitar duplicados. |
+| Map | Conteos y búsquedas | Almacenar claves y frecuencias de manera eficiente. |
+| Complementos | Combinaciones de productos | Evitar comparar todos los pares del catálogo. |
+| Ventana deslizante | Mejor semana de ventas | Evitar recalcular la suma de cada ventana. |
+| Dos punteros | Par más cercano al presupuesto | Resolver la búsqueda con un recorrido lineal después de ordenar. |
+
+## 3. Resultado final
+
+El proyecto evolucionó desde funciones básicas de consulta hasta un motor de analítica capaz de procesar conjuntos grandes de ventas generadas.
+
+En la versión 1.0, el reporte reúne diferentes análisis:
+
+- Resumen general de ventas.
+- Ventas por ciudad.
+- Unidades vendidas por producto.
+- Productos principales.
+- Ventas de una fecha específica.
+- Clientes recurrentes.
+- Producto estrella por ciudad.
+- Combinación de productos para un presupuesto.
+- Primer cliente único para una posible asignación de cupón.
+- Mejor semana de ventas.
+- Par de productos más cercano a un presupuesto.
+
+También se incorporó la posibilidad de ejecutar el reporte con los datos originales o generar una cantidad determinada de ventas desde la terminal.
+
+## 4. Conclusión general
+
+El desarrollo de Café Origen permitió comprender que resolver un problema no consiste solamente en obtener el resultado correcto. También es importante analizar cuántas operaciones realiza el algoritmo y cuánta memoria necesita.
+
+Las primeras soluciones permitieron comprender los problemas mediante ciclos y recorridos directos. Posteriormente, se utilizaron estructuras como `Set` y `Map`, además de técnicas como ventana deslizante y dos punteros, para reducir operaciones innecesarias.
+
+Las pruebas con diferentes cantidades de datos ayudaron a identificar las ventajas y limitaciones de cada implementación. También se comprobó que una versión optimizada no necesariamente tarda menos en todas las mediciones, especialmente cuando realiza análisis adicionales.
+
+Finalmente, se consolidaron los aprendizajes en el motor de analítica v1.0, integrando las funciones desarrolladas, las pruebas y los reportes de rendimiento.
